@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Production RFP — Bid Sheet 2.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0d; --paper: #f7f4ef; --cream: #ede9e2; --rule: #d4cfc6;
+    --accent: #c8401a; --accent-light: #f0dbd5; --muted: #6b6560; --card-bg: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.65; }
+  .header { background: var(--ink); color: var(--paper); padding: 64px 48px 56px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(255,255,255,0.02) 80px, rgba(255,255,255,0.02) 81px); pointer-events: none; }
+  .header-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .header-label::before { content: ''; width: 24px; height: 1px; background: var(--accent); display: inline-block; }
+  .header h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 58px); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; max-width: 700px; margin-bottom: 24px; }
+  .header h1 span { color: var(--accent); }
+  .header-meta { display: flex; gap: 40px; flex-wrap: wrap; }
+  .header-stat { display: flex; flex-direction: column; gap: 4px; }
+  .header-stat-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; color: var(--paper); }
+  .header-stat-label { font-size: 12px; color: rgba(247,244,239,0.5); letter-spacing: 0.06em; text-transform: uppercase; }
+  .header-divider { width: 1px; background: rgba(255,255,255,0.12); align-self: stretch; }
+  .main { max-width: 960px; margin: 0 auto; padding: 56px 40px 80px; }
+  .section { margin-bottom: 56px; opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .section.visible { opacity: 1; transform: translateY(0); }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; margin-bottom: 16px; letter-spacing: -0.01em; }
+  .section-body { color: #3a3734; max-width: 680px; font-weight: 300; line-height: 1.75; }
+  .markets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 28px; background: var(--rule); border: 1px solid var(--rule); }
+  .market-card { background: var(--card-bg); padding: 24px 28px; display: flex; flex-direction: column; gap: 6px; transition: background 0.2s; }
+  .market-card:hover { background: var(--accent-light); }
+  .market-flag { font-size: 22px; margin-bottom: 4px; }
+  .market-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; line-height: 1.2; }
+  .market-currency { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.1em; }
+  .q-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+  .q-type-card { background: var(--card-bg); border: 1px solid var(--rule); padding: 28px 24px; position: relative; overflow: hidden; }
+  .q-type-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); opacity: 0; transition: opacity 0.2s; }
+  .q-type-card:hover::before { opacity: 1; }
+  .q-type-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 12px; }
+  .q-type-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; margin-bottom: 10px; line-height: 1.2; }
+  .q-type-desc { font-size: 13px; color: var(--muted); line-height: 1.65; font-weight: 300; }
+  .q-type-tag { display: inline-block; margin-top: 14px; padding: 4px 10px; background: var(--cream); font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: var(--ink); }
+  .tiers-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 2px; margin-top: 28px; background: var(--rule); }
+  .tier-block { background: var(--card-bg); padding: 28px 24px; }
+  .tier-block.no-tier { background: var(--ink); color: var(--paper); }
+  .tier-number { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .tier-block.no-tier .tier-number { color: rgba(247,244,239,0.4); }
+  .tier-label { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+  .tier-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.6; }
+  .tier-block.no-tier .tier-desc { color: rgba(247,244,239,0.55); }
+  .tier-example { margin-top: 12px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent); font-weight: 500; }
+  .tier-block.no-tier .tier-example { color: rgba(200,64,26,0.8); }
+  .dept-group { margin-bottom: 2px; }
+  .dept-group-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--rule); border-bottom: none; cursor: pointer; user-select: none; transition: background 0.2s; gap: 16px; }
+  .dept-group:last-child .dept-group-header { border-bottom: 1px solid var(--rule); }
+  .dept-group.open .dept-group-header { background: var(--ink); color: var(--paper); border-color: var(--ink); border-bottom: none; }
+  .dept-group-header:hover { background: var(--cream); }
+  .dept-group.open .dept-group-header:hover { background: var(--ink); }
+  .dept-group-left { display: flex; align-items: center; gap: 16px; }
+  .dept-group-icon { font-size: 18px; width: 36px; text-align: center; flex-shrink: 0; }
+  .dept-group-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; }
+  .dept-group-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 3px 8px; background: var(--cream); color: var(--muted); flex-shrink: 0; }
+  .dept-group.open .dept-group-tag { background: rgba(247,244,239,0.1); color: rgba(247,244,239,0.5); }
+  .dept-group-chevron { font-size: 12px; transition: transform 0.3s ease; flex-shrink: 0; color: var(--muted); }
+  .dept-group.open .dept-group-chevron { transform: rotate(180deg); color: var(--paper); }
+  .dept-group-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; border: 1px solid var(--rule); border-top: none; }
+  .dept-group.open .dept-group-body { max-height: 800px; }
+  .dept-roles { padding: 20px 24px 20px 76px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 24px; }
+  .dept-role { font-size: 13px; color: var(--muted); font-weight: 300; padding: 4px 0; border-bottom: 1px solid var(--cream); display: flex; align-items: center; gap: 8px; }
+  .dept-role::before { content: '\2014'; color: var(--rule); font-size: 11px; flex-shrink: 0; }
+  .benchmark-list { margin-top: 28px; display: flex; flex-direction: column; gap: 2px; }
+  .benchmark-item { display: flex; align-items: flex-start; gap: 20px; padding: 20px 24px; background: var(--card-bg); border: 1px solid var(--rule); }
+  .benchmark-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
+  .benchmark-name { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; color: var(--ink); margin-bottom: 4px; letter-spacing: 0.03em; }
+  .benchmark-desc { font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.6; }
+  .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 28px; background: var(--rule); }
+  .note-card { background: var(--card-bg); padding: 24px 28px; }
+  .note-icon { font-size: 20px; margin-bottom: 12px; }
+  .note-title { font-weight: 500; font-size: 14px; margin-bottom: 6px; }
+  .note-body { font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.65; }
+  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .header > * { animation: fadeSlideUp 0.6s ease forwards; }
+  .header-label { animation-delay: 0.1s; opacity: 0; }
+  .header h1 { animation-delay: 0.2s; opacity: 0; }
+  .header-meta { animation-delay: 0.35s; opacity: 0; }
+  @media (max-width: 640px) {
+    .header { padding: 48px 24px 40px; } .main { padding: 40px 20px 60px; }
+    .markets-grid { grid-template-columns: 1fr 1fr; } .q-types { grid-template-columns: 1fr; }
+    .tiers-row { grid-template-columns: 1fr 1fr; } .notes-grid { grid-template-columns: 1fr; }
+    .dept-roles { padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Document Overview</div>
+  <h1>Creative Production RFP<br><span>Bid Sheet 2.0</span></h1>
+  <div class="header-meta">
+    <div class="header-stat"><div class="header-stat-num">876</div><div class="header-stat-label">Line Items</div></div>
+    <div class="header-divider"></div>
+    <div class="header-stat"><div class="header-stat-num">6</div><div class="header-stat-label">Markets</div></div>
+    <div class="header-divider"></div>
+    <div class="header-stat"><div class="header-stat-num">14</div><div class="header-stat-label">Departments</div></div>
+    <div class="header-divider"></div>
+    <div class="header-stat"><div class="header-stat-num">109</div><div class="header-stat-label">Crew Roles</div></div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="section" data-section>
+    <div class="section-label">Purpose</div>
+    <div class="section-title">What This Document Is</div>
+    <div class="section-body">This is a standardised rate submission sheet for suppliers to quote crew, equipment, and facility costs against a creative production brief. It covers six international production markets and captures pricing across every major department a commercial production would require &mdash; from shoot crew through to post-production and delivery.</div>
+  </div>
+
+  <div class="section" data-section>
+    <div class="section-label">Scope</div>
+    <div class="section-title">The Six Production Markets</div>
+    <div class="section-body">Every line item appears once per market, so suppliers quote locally relevant rates in the correct currency.</div>
+    <div class="markets-grid">
+      <div class="market-card"><div class="market-flag">&#x1F1EB;&#x1F1F7;</div><div class="market-name">Paris, France</div><div class="market-currency">EUR</div></div>
+      <div class="market-card"><div class="market-flag">&#x1F1EC;&#x1F1E7;</div><div class="market-name">London, United Kingdom</div><div class="market-currency">GBP &mdash; Base Market</div></div>
+      <div class="market-card"><div class="market-flag">&#x1F1FA;&#x1F1F8;</div><div class="market-name">Los Angeles, United States</div><div class="market-currency">USD</div></div>
+      <div class="market-card"><div class="market-flag">&#x1F1FA;&#x1F1F8;</div><div class="market-name">New York, United States</div><div class="market-currency">USD</div></div>
+      <div class="market-card"><div class="market-flag">&#x1F1E8;&#x1F1F3;</div><div class="market-name">China</div><div class="market-currency">CNY</div></div>
+      <div class="market-card"><div class="market-flag">&#x1F30D;</div><div class="market-name">Other Location</div><div class="market-currency">Specify in Comments</div></div>
+    </div>
+  </div>
+
+  <div class="section" data-section>
+    <div class="section-label">Structure</div>
+    <div class="section-title">Three Quotation Types</div>
+    <div class="section-body">Every line item belongs to one of three categories, each with a different pricing structure.</div>
+    <div class="q-types">
+      <div class="q-type-card"><div class="q-type-num">01</div><div class="q-type-title">Role Quotation</div><div class="q-type-desc">Day rates for crew and talent. Quoted per person, per day on a 10-hour day basis. Uses the three-tier pricing structure to capture junior through senior rates.</div><div class="q-type-tag">T1 / T2 / T3 pricing</div></div>
+      <div class="q-type-card"><div class="q-type-num">02</div><div class="q-type-title">Equipment Quotation</div><div class="q-type-desc">Daily hire rates for physical kit &mdash; cameras, lenses, lighting rigs, grip, sound packages. Single rate only, as equipment hire is not experience-dependent.</div><div class="q-type-tag">No-tier pricing</div></div>
+      <div class="q-type-card"><div class="q-type-num">03</div><div class="q-type-title">Expense Quotation</div><div class="q-type-desc">Facility and service costs outside of crew and kit &mdash; colour suites, edit suites, renderfarms, casting fees, versioning. Single rate per line.</div><div class="q-type-tag">No-tier pricing</div></div>
+    </div>
+  </div>
+
+  <div class="section" data-section>
+    <div class="section-label">Pricing Columns</div>
+    <div class="section-title">Understanding the Tier Structure</div>
+    <div class="section-body">Crew roles use a three-tier system reflecting seniority. Equipment and expenses use a single &ldquo;No Tiering&rdquo; rate &mdash; a camera doesn&rsquo;t have a junior price.</div>
+    <div class="tiers-row">
+      <div class="tier-block"><div class="tier-number">Tier 1</div><div class="tier-label">Junior</div><div class="tier-desc">Less experienced crew, newer to the industry. Lower end of market rate.</div><div class="tier-example">e.g. Editor &rarr; &pound;520/day</div></div>
+      <div class="tier-block"><div class="tier-number">Tier 2</div><div class="tier-label">Mid-Level</div><div class="tier-desc">Solid professional with a proven track record. The standard hire for most productions.</div><div class="tier-example">e.g. Editor &rarr; &pound;700/day</div></div>
+      <div class="tier-block"><div class="tier-number">Tier 3</div><div class="tier-label">Senior</div><div class="tier-desc">Top-tier talent with significant credits and premium experience.</div><div class="tier-example">e.g. Editor &rarr; &pound;920/day</div></div>
+      <div class="tier-block no-tier"><div class="tier-number">No Tier</div><div class="tier-label">Fixed</div><div class="tier-desc">Equipment and facilities only. One rate. Not experience-dependent.</div><div class="tier-example">e.g. Phantom &rarr; &pound;3,200/day</div></div>
+    </div>
+  </div>
+
+  <div class="section" data-section>
+    <div class="section-label">Coverage</div>
+    <div class="section-title">14 Departments &mdash; Click to Explore</div>
+    <div class="section-body" style="margin-bottom: 28px;">The sheet covers every department across a full commercial production &mdash; from shoot through to post-production delivery.</div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x1F3A8;</div><div class="dept-group-name">Art Department</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">17 ROLES</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">Production Designer</div><div class="dept-role">Art Director</div><div class="dept-role">Assistant Art Director</div><div class="dept-role">Set Decorator</div><div class="dept-role">Set Constructor</div><div class="dept-role">Assistant Set Design</div><div class="dept-role">Prop Stylist</div><div class="dept-role">Props Assistant</div><div class="dept-role">Leadman</div><div class="dept-role">Designer</div><div class="dept-role">Illustrator</div><div class="dept-role">Storyboard Artist</div><div class="dept-role">Motion Director</div><div class="dept-role">SFX Supervisor</div><div class="dept-role">SFX Lead</div><div class="dept-role">SFX Technician</div><div class="dept-role">SFX Stylist</div></div></div>
+    </div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x1F3AC;</div><div class="dept-group-name">Camera / Photography Crew</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">20 ROLES</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">Camera Operator</div><div class="dept-role">B Cam Operator</div><div class="dept-role">Focus Puller</div><div class="dept-role">First Assistant Camera</div><div class="dept-role">Second Assistant Camera</div><div class="dept-role">Third Assistant Camera</div><div class="dept-role">Digital Image Technician (DIT)</div><div class="dept-role">Steadicam Operator</div><div class="dept-role">Assistant Steadicam</div><div class="dept-role">Motion Control Operator</div><div class="dept-role">Assistant Motion Control</div><div class="dept-role">Drone Operator</div><div class="dept-role">First Assistant Director</div><div class="dept-role">Second Assistant Director</div><div class="dept-role">Third Assistant Director</div><div class="dept-role">First Assistant Photographer</div><div class="dept-role">Second Assistant Photographer</div><div class="dept-role">Third Assistant Photographer</div><div class="dept-role">Videographer</div><div class="dept-role">VTR Operator</div></div></div>
+    </div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x1F484;</div><div class="dept-group-name">Glam &mdash; Hair, Makeup &amp; Nails</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">6 ROLES</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">Hair Stylist</div><div class="dept-role">Assistant Hair Stylist</div><div class="dept-role">Makeup Artist</div><div class="dept-role">Assistant Makeup Artist</div><div class="dept-role">Manicurist</div><div class="dept-role">Assistant Manicurist</div></div></div>
+    </div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x1F3A4;</div><div class="dept-group-name">Technical Crew</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">16 ROLES</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">Gaffer</div><div class="dept-role">Best Boy</div><div class="dept-role">Electric</div><div class="dept-role">Lighting Director</div><div class="dept-role">Dimmer Board Operator</div><div class="dept-role">DMX Supervisor</div><div class="dept-role">Key Grip</div><div class="dept-role">Grip</div><div class="dept-role">Rigger</div><div class="dept-role">Crane Operator</div><div class="dept-role">Generator Operator</div><div class="dept-role">Sound Mixer</div><div class="dept-role">Sound Technician</div><div class="dept-role">Boom Operator</div><div class="dept-role">Motion Coordinator</div><div class="dept-role">Phantom Operator</div></div></div>
+    </div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x1F457;</div><div class="dept-group-name">Wardrobe / Costume</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">4 ROLES</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">Costume Designer</div><div class="dept-role">Wardrobe Stylist</div><div class="dept-role">Assistant Wardrobe Stylist</div><div class="dept-role">Tailor / Seamstress</div></div></div>
+    </div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x1F4CB;</div><div class="dept-group-name">Production Crew</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">15 ROLES</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">Executive Producer</div><div class="dept-role">Producer</div><div class="dept-role">Line Producer</div><div class="dept-role">Production Manager</div><div class="dept-role">Production Supervisor</div><div class="dept-role">Production Coordinator</div><div class="dept-role">Production Assistant (PA)</div><div class="dept-role">Location Manager</div><div class="dept-role">Assistant Location Manager</div><div class="dept-role">Location Scout</div><div class="dept-role">Casting Director</div><div class="dept-role">Assistant Casting</div><div class="dept-role">Payroll Coordinator</div><div class="dept-role">Studio Manager</div><div class="dept-role">Runner</div></div></div>
+    </div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x2B50;</div><div class="dept-group-name">Miscellaneous Roles</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">5 ROLES</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">Choreographer</div><div class="dept-role">Assistant Choreographer</div><div class="dept-role">Medic / Police / Fire / Teacher</div><div class="dept-role">Security</div><div class="dept-role">Swing</div></div></div>
+    </div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x2702;&#xFE0F;</div><div class="dept-group-name">Edit</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">6 ROLES</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">Editor</div><div class="dept-role">Assistant Editor</div><div class="dept-role">Conform Artist</div><div class="dept-role">Cutting Assistant</div><div class="dept-role">Interpolation Artist</div><div class="dept-role">Film Processing</div></div></div>
+    </div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x1F3A8;</div><div class="dept-group-name">Colour Grade / Correction / Composition</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">5 ROLES</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">Colorist</div><div class="dept-role">Color Assistant</div><div class="dept-role">Render Artist</div><div class="dept-role">Background Extension Artist</div><div class="dept-role">Composition Artist</div></div></div>
+    </div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x1F58C;&#xFE0F;</div><div class="dept-group-name">Retouch</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">6 ROLES</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">Flame Retoucher</div><div class="dept-role">Assistant Flame Retoucher</div><div class="dept-role">Retoucher</div><div class="dept-role">Assistant Retoucher</div><div class="dept-role">On Set Retoucher</div><div class="dept-role">Retoucher &mdash; Additional Rounds</div></div></div>
+    </div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x2728;</div><div class="dept-group-name">Visual Effects</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">7 ROLES</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">VFX Supervisor</div><div class="dept-role">VFX Producer</div><div class="dept-role">VFX Artist</div><div class="dept-role">VFX Coordinator</div><div class="dept-role">CGI Producer / Director</div><div class="dept-role">CGI Artist</div><div class="dept-role">Animator</div></div></div>
+    </div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x1F399;&#xFE0F;</div><div class="dept-group-name">Audio &amp; Sound Design</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">1 ROLE</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">Voiceover</div></div></div>
+    </div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x1F3ED;</div><div class="dept-group-name">Post Production Crew</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">1 ROLE</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">Post Producer</div></div></div>
+    </div>
+
+    <div class="dept-group" data-accordion>
+      <div class="dept-group-header"><div class="dept-group-left"><div class="dept-group-icon">&#x1F4E6;</div><div class="dept-group-name">Equipment &amp; Facilities</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="dept-group-tag">EQUIPMENT + EXPENSES</div><div class="dept-group-chevron">&#x25BC;</div></div></div>
+      <div class="dept-group-body"><div class="dept-roles"><div class="dept-role">Camera bodies (Alexa, Phantom)</div><div class="dept-role">Camera packages &amp; lenses</div><div class="dept-role">DIT kits &amp; VTR packages</div><div class="dept-role">Motion control rentals</div><div class="dept-role">Crane &amp; dolly rentals</div><div class="dept-role">Steadicam packages</div><div class="dept-role">Grip &amp; gaffer equipment</div><div class="dept-role">Lighting packages</div><div class="dept-role">Generator rentals</div><div class="dept-role">Sound packages</div><div class="dept-role">Record studios</div><div class="dept-role">Miscellaneous kit hire</div><div class="dept-role">Colour suites</div><div class="dept-role">Edit suites</div><div class="dept-role">Animation workstations</div><div class="dept-role">Retouch stations</div><div class="dept-role">Renderfarms</div><div class="dept-role">File preparation &amp; versioning</div><div class="dept-role">Casting fees</div></div></div>
+    </div>
+
+  </div>
+
+  <div class="section" data-section>
+    <div class="section-label">Methodology</div>
+    <div class="section-title">How Rates Are Benchmarked</div>
+    <div class="section-body">All reference rates are compiled from the following industry sources. London GBP rates form the base, with regional multipliers applied to reflect local market conditions and currency for each of the six locations.</div>
+    <div class="benchmark-list">
+      <div class="benchmark-item"><div class="benchmark-dot"></div><div><div class="benchmark-name">APA Recommended Crew Terms 2025</div><div class="benchmark-desc">The standard commercial production rate agreement between the Advertising Producers Association and BECTU. Covers shoot crew across all major departments. Current rate cycle: September 2025 (+4% uplift).</div></div></div>
+      <div class="benchmark-item"><div class="benchmark-dot"></div><div><div class="benchmark-name">BECTU Animation &amp; VFX Branch Ratecard 2025</div><div class="benchmark-desc">Covers all post-production VFX and animation disciplines. Published June 2025, inflation-adjusted. Survey sample of 100 freelance respondents across experience tiers.</div></div></div>
+      <div class="benchmark-item"><div class="benchmark-dot"></div><div><div class="benchmark-name">BECTU Post Production &amp; Facilities Branch Ratecard</div><div class="benchmark-desc">Covers editorial and post crew including editors, conform artists, and cutting assistants. BECTU recommended minimums rather than mandated union rates.</div></div></div>
+      <div class="benchmark-item"><div class="benchmark-dot"></div><div><div class="benchmark-name">YunoJuno Freelancer Rates Report 2024</div><div class="benchmark-desc">Market data for retouching and specialist digital roles. Average retoucher day rate benchmarked at &pound;383/day across the platform's UK freelance pool.</div></div></div>
+      <div class="benchmark-item"><div class="benchmark-dot"></div><div><div class="benchmark-name">London Facility &amp; Rental House Pricing 2025</div><div class="benchmark-desc">Equipment and suite hire benchmarks sourced from Soho rental market including Panavision, On Set, and Production Hub current day rates.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section" data-section>
+    <div class="section-label">Guidance</div>
+    <div class="section-title">Important Notes for Suppliers</div>
+    <div class="notes-grid">
+      <div class="note-card"><div class="note-icon">&#x23F1;&#xFE0F;</div><div class="note-title">Day Rate Basis</div><div class="note-body">All rates are per day on a 10-hour day basis unless otherwise stated in the line item definition.</div></div>
+      <div class="note-card"><div class="note-icon">&#x1F3D7;&#xFE0F;</div><div class="note-title">Equipment &amp; Facilities</div><div class="note-body">Equipment and facility rates are reference estimates. Suppliers should confirm directly with vendors and reflect actual quotes in their submission.</div></div>
+      <div class="note-card"><div class="note-icon">&#x1F4AC;</div><div class="note-title">Comments Column</div><div class="note-body">Available on every line for suppliers to note assumptions, exclusions, or caveats against their quoted rate. Use it freely.</div></div>
+      <div class="note-card"><div class="note-icon">&#x1F30D;</div><div class="note-title">&ldquo;Other&rdquo; Location</div><div class="note-body">Any quote under &ldquo;Other Location&rdquo; must be accompanied by a location note in the Comments column to confirm currency and market.</div></div>
+      <div class="note-card"><div class="note-icon">&#x1F4C4;</div><div class="note-title">Supplier Terms</div><div class="note-body">Rates should be submitted inclusive of the supplier&rsquo;s standard terms unless otherwise agreed in advance of submission.</div></div>
+      <div class="note-card"><div class="note-icon">&#x1F4C5;</div><div class="note-title">Rate Cycle</div><div class="note-body">APA rates are current to September 2025. The next uplift (3%) applies from September 2026. Post/VFX rates reflect BECTU 2025 guidance.</div></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('[data-accordion]').forEach(group => {
+    const header = group.querySelector('.dept-group-header');
+    header.addEventListener('click', () => {
+      const isOpen = group.classList.contains('open');
+      document.querySelectorAll('[data-accordion]').forEach(g => g.classList.remove('open'));
+      if (!isOpen) group.classList.add('open');
+    });
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('[data-section]').forEach(section => { observer.observe(section); });
+</script>
+
+</body>
+</html>
